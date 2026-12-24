@@ -1,39 +1,36 @@
 # SIXFOLD
 
-One person, six powers. A webcam app where you switch between superpowers with your voice and your hands. Say "ignite" and you catch fire. The louder you get, the hotter it burns.
+A webcam scanner you control with your hands. It scans you, maps your body, then goes deeper: X-ray, skeleton, brain, and real photographic cross-sections, all fitted to you live.
 
 **Live:** https://ameer-sys.github.io/sixfold/
 
-![Six powers: Ember, Volt, Tide, Geode, Aurora and Eclipse](preview.jpg)
+![The skeleton and brain layers](preview.jpg)
 
-> **Flashing light warning:** this app flashes, and Volt flashes the most.
+> The anatomy comes from published medical scans fitted to your body. It is not an image of your own insides, and it is not medical advice. The Section layer shows photographs of real donated human anatomy.
 
-## Powers
+## Controls
 
-| Power | Say | Hold for 0.8 s | Key |
-|---|---|---|---|
-| Ember | "ignite" | 1 finger | 1 |
-| Volt | "thunder" | 2 fingers | 2 |
-| Tide | "flood" | 3 fingers | 3 |
-| Geode | "harden" | 4 fingers, thumb tucked | 4 |
-| Aurora | "fly" | both palms open, arms wide | 5 |
-| Eclipse | "eclipse" | both palms open, above your head | 6 |
-| Burst | "unleash" | fist, then open your hand | Space |
-| Power down | "power down" | two fists together | 0 |
+| Do this | What happens |
+|---|---|
+| Pinch thumb and index finger on a button | Turns that view on. Pinch it again to go back |
+| Pinch a panel's title bar and move | Moves the panel |
+| Pinch the depth rail and move up | Goes deeper |
+| Scroll up, or Up arrow | Goes deeper |
+| Keys 1 to 6, 0, S, R | Six buttons, surface, scan again, record |
+| Say "x-ray", "skeleton", "brain", "section", "deeper", "go back", "scan me" | Same, by voice (Chrome or Edge) |
 
-Press R to record a clip with sound.
-
-Voice commands need Chrome or Edge. Brave blocks the speech service, but gestures and keys still work there.
+A mouse works for everything too.
 
 ## How it works
 
-- **Tracking:** MediaPipe finds up to two hands and separates you from the background, on your device.
-- **Fire:** a WebGL2 shader simulation carries heat upward from your outline and hands.
-- **Rendering:** each power is a shader that relights the room and draws effects in front of or behind you.
-- **Voice:** the Web Speech API listens for trigger words. Microphone volume sets the intensity.
-- **Sound:** every effect is synthesized with Web Audio.
+- **Tracking:** four MediaPipe models run on your device: 478 face points, 33 body points, 21 points per hand, and a person mask.
+- **X-ray:** a WebGL2 shader marches rays through a real CT volume and adds up absorption along each ray, the way a radiograph forms.
+- **Skeleton and brain:** the same rays stop at the bone or brain surface, which is lit using the volume's gradient.
+- **Hands and arms:** individual bone models are attached to your tracked joints.
+- **Section:** a cutting plane moves through a colour volume built from photographed anatomy.
+- **Numbers:** every value shown is measured from the video. Distance uses iris size. Pulse is estimated from small colour changes in the skin, and stays blank when the signal is weak.
 
-It is one HTML file with no build step.
+No build step and no server code.
 
 ## Run it locally
 
@@ -43,8 +40,12 @@ cd sixfold
 python -m http.server 8000
 ```
 
-Open http://localhost:8000 in Chrome or Edge. To change the voice words, edit the `POWERS` list in `index.html`.
+Open http://localhost:8000 in Chrome or Edge. The first version of this project, six elemental powers, is on the `v1-powers` branch.
 
 ## Privacy
 
-Video is processed on your device. In Chrome, voice commands use the browser's speech service, which sends audio to Google.
+Video never leaves your device. In Chrome, voice commands send audio to Google's speech service.
+
+## Data credits
+
+See [CREDITS.md](CREDITS.md).
