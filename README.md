@@ -1,51 +1,50 @@
 # SIXFOLD
 
-A webcam scanner you control with your hands. It scans you, maps your body, then goes deeper: X-ray, skeleton, brain, and real photographic cross-sections, all fitted to you live.
+A webcam body scanner made of 875,000 particles. It finds you, rebuilds you as a hologram, and goes down to the bone: X-ray, skeleton, brain. You control it with your hands.
 
 **Live:** https://ameer-sys.github.io/sixfold/
 
-![The skeleton and brain layers](preview.jpg)
+![One body as an X-ray and as a skeleton](preview.jpg)
 
-> The anatomy comes from published medical scans fitted to your body. It is not an image of your own insides, and it is not medical advice. The Section layer shows photographs of real donated human anatomy.
+> The skeleton and brain are reference anatomy fitted to your body. They are not an image of your own insides, and nothing here is medical advice.
 
 ## Controls
 
 | Do this | What happens |
 |---|---|
-| Pinch thumb and index finger on a button | Turns that view on. Pinch it again to go back |
+| Pinch thumb and index finger on a button | Turns that view on. Pinch again to go back |
 | Pinch a panel's title bar and move | Moves the panel |
-| Pinch the depth rail and move up | Goes deeper |
+| Pinch the depth rail and raise your hand | Goes deeper |
 | Scroll up, or Up arrow | Goes deeper |
-| Keys 1 to 6, 0, S, R | Six buttons, surface, scan again, record |
-| Say "x-ray", "skeleton", "brain", "section", "deeper", "go back", "scan me" | Same, by voice (Chrome or Edge) |
+| Keys 1 to 6, 0, S, R | Six buttons, camera, scan again, record |
+| Say "hologram", "x-ray", "skeleton", "brain", "deeper", "go back", "scan me" | Same, by voice (Chrome or Edge) |
 
 A mouse works for everything too.
 
 ## How it works
 
-- **Tracking:** four MediaPipe models run on your device: 478 face points, 33 body points, 21 points per hand, and a person mask.
-- **X-ray:** a WebGL2 shader marches rays through a real CT volume and adds up absorption along each ray, the way a radiograph forms.
-- **Skeleton and brain:** the same rays stop at the bone or brain surface, which is lit using the volume's gradient.
-- **Hands and arms:** individual bone models are attached to your tracked joints.
-- **Section:** a cutting plane moves through a colour volume built from photographed anatomy.
-- **Numbers:** every value shown is measured from the video. Distance uses iris size. Pulse is estimated from small colour changes in the skin, and stays blank when the signal is weak.
+- **One connected body:** 725,000 bone particles share one rig. Particles in the neck and lower back follow two joints at once, so the spine bends instead of splitting.
+- **Facing:** the torso turns in 3D from body tracking. When the tracker confuses left and right behind you, the app keeps the answer that motion allows.
+- **X-ray:** particle density adds up along your line of sight, the way a radiograph forms.
+- **Hologram:** a second particle field samples the live picture inside your outline.
+- **Identify:** readings follow whatever is moving. It names body parts, gestures, direction, nearby objects and other people. Every value is measured from the video.
+- **Pulse:** estimated from small colour changes in the skin. It stays blank when the signal is weak.
 
-No build step and no server code.
+Built with React, Vite, raw WebGL2 shaders and MediaPipe. No server code.
 
 ## Run it locally
 
 ```bash
 git clone https://github.com/Ameer-sys/sixfold.git
 cd sixfold
-python -m http.server 8000
+npm install
+npm run dev
 ```
-
-Open http://localhost:8000 in Chrome or Edge. The first version of this project, six elemental powers, is on the `v1-powers` branch.
 
 ## Privacy
 
-Video never leaves your device. In Chrome, voice commands send audio to Google's speech service.
+Video is processed on your device. In Chrome, voice commands send audio to Google's speech service.
 
-## Data credits
+## Credits
 
 See [CREDITS.md](CREDITS.md).

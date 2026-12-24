@@ -1,0 +1,1 @@
+{"name":"sixfold","private":true,"version":"3.0.0","type":"module","scripts":{"dev":"vite","build":"vite build","preview":"vite preview"},"dependencies":{"@vitejs/plugin-react":"^6.4.0","react":"^19.3.1","react-dom":"^19.3.1","vite":"^8.4.6"}}
