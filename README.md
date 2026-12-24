@@ -23,6 +23,8 @@ One person, six powers. A webcam app where you switch between superpowers with y
 
 Press R to record a clip with sound.
 
+Voice commands need Chrome or Edge. Brave blocks the speech service, but gestures and keys still work there.
+
 ## How it works
 
 - **Tracking:** MediaPipe finds up to two hands and separates you from the background, on your device.

@@ -509,7 +509,7 @@ function hear(text,key){text=' '+text.toLowerCase().replace(/[^a-z ]/g,' ').repl
 function startVoice(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){$('heard').textContent='Voice needs Chrome or Edge. Use hands or keys.';return}
  SR=new R();SR.continuous=true;SR.interimResults=true;SR.lang='en-US';let sess=0;voiceOn=true;
  SR.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;$('heard').textContent='Heard: '+t.trim().slice(-28);hear(t,sess+':'+i)}};
- SR.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){voiceOn=false;$('heard').textContent='Voice is blocked. Allow the microphone, then reload.'}else if(e.error==='network')$('heard').textContent='Voice needs an internet connection.'};
+ SR.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){voiceOn=false;$('heard').textContent='Voice is blocked. Allow the microphone, then reload.'}else if(e.error==='network')$('heard').textContent=navigator.brave?'Brave blocks voice commands. Open this page in Chrome or Edge.':'Voice cannot reach the speech service. Check your connection, or use Chrome or Edge.'};
  SR.onend=()=>{sess++;if(voiceOn)setTimeout(()=>{try{SR.start()}catch{}},250)};
  try{SR.start();$('heard').textContent='Listening. Say “ignite”.'}catch{}}
 
