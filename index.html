@@ -1,58 +1,20 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SIXFOLD</title>
-<meta name="description" content="A webcam scanner you control with your hands. It maps your body, then goes six layers deep using real CT and anatomy data.">
+<meta name="description" content="A webcam body scanner made of 875,000 particles. It tracks you, turns you into a hologram, and goes down to the bone. Control it with your hands.">
 <meta property="og:title" content="SIXFOLD">
-<meta property="og:description" content="A webcam scanner you control with your hands. It maps your body, then goes six layers deep using real CT and anatomy data.">
+<meta property="og:description" content="A webcam body scanner made of 875,000 particles. It tracks you, turns you into a hologram, and goes down to the bone.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ameer-sys.github.io/sixfold/">
 <meta property="og:image" content="https://ameer-sys.github.io/sixfold/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#f2efe6;--dim:#a9a89f;--hot:#ff5b2e;--ground:#050607}
-*{box-sizing:border-box}html,body{height:100%;margin:0}
-body{background:var(--ground);color:var(--ink);font:500 17px/1.45 "Barlow Semi Condensed",system-ui,sans-serif;overflow:hidden}
-#view{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;touch-action:none}
-body.attract #view{object-fit:cover}
-video{position:fixed;width:2px;height:2px;opacity:0;pointer-events:none}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px}
-button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-[hidden]{display:none!important}
-#intro{position:fixed;inset:0;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:28px clamp(20px,6vw,96px);
- background:linear-gradient(90deg,rgb(5 6 7/.86),rgb(5 6 7/.35) 48%,transparent 66%)}
-h1{font-weight:500;font-size:clamp(52px,8vw,116px);line-height:.95;letter-spacing:-.02em;margin:0}
-#intro p{margin:0;max-width:38ch;font-size:20px}
-#intro .fine{font-size:15px;color:var(--dim);max-width:52ch}
-.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.go{background:var(--ink);color:#0a0b0c;font-weight:600;padding:12px 22px;border-radius:3px}.go:disabled{opacity:.55;cursor:wait}
-.alt{padding:12px 18px;border:1px solid rgb(242 239 230/.4);border-radius:3px}
-#err{color:#ffb7a0}
-#bar{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;transition:opacity .4s;width:max-content;max-width:96vw}
-#bar button{padding:8px 14px;border-radius:3px;background:rgb(5 6 7/.72);font-size:15px}#bar button[aria-pressed=true]{background:#c22f14}
-body.idle #bar{opacity:0}body.idle{cursor:none}
-@media(max-width:760px){#intro{justify-content:flex-end;background:linear-gradient(0deg,rgb(5 6 7/.94) 45%,transparent)}#intro p{font-size:17px}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/index-8w6gAqnU.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D3KFGXF5.css">
 </head>
-<body class="attract">
-<canvas id="view" aria-label="Live scanner view"></canvas>
-<video id="cam" playsinline muted></video>
-<main id="intro">
-  <h1>Sixfold</h1>
-  <p>Stand in front of the camera. It scans you, maps your body, and goes six layers deep. You control it with your hands.</p>
-  <div class="row"><button class="go" id="start">Scan me</button><button class="alt" id="demo">Explore without a camera</button></div>
-  <p id="status" role="status" class="fine"></p>
-  <p id="err" role="alert" hidden></p>
-  <p class="fine">The anatomy comes from published medical scans fitted to your body. It is not an image of your own insides, and nothing here is medical advice. The deepest layer shows photographs of real donated anatomy.</p>
-  <p class="fine">Video is processed on your device. In Chrome, voice commands send audio to Google's speech service.</p>
-</main>
-<div id="bar" hidden>
-  <button id="rescan">Scan again</button><button id="snd">Sound on</button><button id="rec" aria-pressed="false">Record (R)</button>
-</div>
-<script type="module" src="app.js"></script>
-</body>
+<body><div id="root"></div></body>
 </html>
